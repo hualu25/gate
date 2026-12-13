@@ -5,8 +5,8 @@ name: VPN Gate Node Check
 # 单次检测约消耗 150~200 次请求（全天仅占 ~2%）；仓库连续 60 天无提交会自动暂停定时任务。
 
 on:
-  # schedule:
-  #   - cron: '0 */2 * * *'
+  schedule:
+   - cron: '0 */2 * * *'
   workflow_dispatch:
     inputs:
       max_nodes:
@@ -67,7 +67,7 @@ jobs:
           CHECK_RETRIES: '1'
           EDGE_PER_NODE: '3'
           MIN_SUCCESS_RATIO: '0'
-        run: python vpngate.py
+        run: python vpngate.py && grep -E '#(日本|美国)-' public/nodes.txt > /tmp/nodes.txt && mv /tmp/nodes.txt public/nodes.txt
 
       - name: Ensure GitHub Pages is enabled
         env:
