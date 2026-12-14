@@ -65,7 +65,8 @@ jobs:
           CHECK_TIMEOUT: ${{ github.event.inputs.timeout || '25' }}
           MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '150' }}
           CHECK_RETRIES: '1'
-          EDGE_PER_NODE: '3'
+          EDGE_HOSTS: "gate.lry6645.dpdns.org:443"
+          EDGE_PER_NODE: "1"
           MIN_SUCCESS_RATIO: '0'
         run: python vpngate.py && grep -E '#(日本|美国)-' public/nodes.txt > /tmp/nodes.txt && mv /tmp/nodes.txt public/nodes.txt
 
